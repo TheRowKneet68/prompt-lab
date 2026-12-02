@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e7e4df;--ink:#151413;--soft:#5d5953;--line:#cfcac2;--red:#c8371e;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk","Mukta",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:22px 18px 60px}
+.brand{font-weight:700;font-size:15px;color:var(--soft)}
+h1{font-size:34px;line-height:1.08;margin:10px 0 8px;font-weight:800}
+.intro{color:var(--soft);margin:0 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:18px 0 6px;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:15px}
+nav a{color:var(--ink)}
+h2{font-size:24px;margin:38px 0 6px}
+.why{color:var(--soft);font-size:15px;margin:0 0 10px}
+textarea,input{width:100%;font:16px/1.45 inherit;font-family:"Schibsted Grotesk","Mukta",sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+textarea{min-height:170px;resize:vertical;border-left:4px solid var(--ink)}
+textarea.ne{font-family:"Mukta","Schibsted Grotesk",sans-serif}
+:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
+.acts span{font-size:14px;color:var(--soft);margin-right:2px}
+button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.copy{background:var(--ink);color:#fff}
+.note{font-size:14px;color:var(--red);min-height:1.4em;margin-top:6px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+label span{font-weight:400;color:var(--soft)}
+ul.fu{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ul.fu li{border-bottom:1px solid var(--line)}
+ul.fu button{border:0;background:none;width:100%;text-align:left;font-weight:500;padding:12px 2px;border-radius:0}
+ol.rules{padding-left:22px}ol.rules li{padding:4px 0}
+.foot{margin-top:40px;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Prompt Kit · AI Prompting: Ask Better, Learn Better</div>
+  <h1>Every prompt from today, ready for your AI</h1>
+  <p class="intro">Works in ChatGPT, Gemini and Claude. Change the words in [brackets], then tap the AI you use. The prompt is copied too, so you can paste it anywhere.</p>
+  <nav><a href="#build">Build your own</a><a href="#p-exam-kit">Past papers → study kit</a><a href="#prompts">Study prompts</a><a href="#follow">Follow-ups</a><a href="#rules">Rules</a></nav>
+
+  <section id="build">
+    <h2>Build your own prompt</h2>
+    <p class="why">Fill the five parts. The prompt writes itself below.</p>
+    <label for="bRole">Role <span>who should the AI be?</span></label><input id="bRole" placeholder="an experienced Economics teacher">
+    <label for="bTask">Task <span>what should it do?</span></label><input id="bTask" placeholder="explain inflation, its causes and effects">
+    <label for="bCtx">Context <span>who are you, why?</span></label><input id="bCtx" placeholder="a Grade 12 Management student preparing for my exam">
+    <label for="bFmt">Format <span>how should the answer look?</span></label><input id="bFmt" placeholder="5 bullet points with one example from Nepal">
+    <label for="bLvl">Level <span>how simple or deep?</span></label><input id="bLvl" placeholder="simple language, exam-ready">
+    <label for="built" style="margin-top:16px">Your prompt</label>
+    <textarea id="built" data-p></textarea>
+  </section>
+
+  <div id="list"></div>
+
+  <section id="follow">
+    <h2>Follow-ups: keep the conversation going</h2>
+    <p class="why">After the first answer, tap one to copy it, then paste it in the same chat.</p>
+    <ul class="fu" id="fu"></ul>
+    <div class="note" id="fuNote"></div>
+  </section>
+
+  <section id="rules">
+    <h2>Five rules</h2>
+    <ol class="rules">
+      <li><b>Check it.</b> AI can give wrong facts and sources that don’t exist. Compare with your textbook.</li>
+      <li><b>Don’t copy it.</b> Understand it, then write in your own words.</li>
+      <li><b>Keep private things private.</b> No passwords, bank details or ID numbers.</li>
+      <li><b>Follow your college’s rules</b> on AI, and say when you used it.</li>
+      <li><b>You decide.</b> AI suggests; the judgment is yours.</li>
+    </ol>
+    <p><b>Don’t use AI to avoid thinking. Use AI to think better.</b></p>
+  </section>
+  <p class="foot">Gemini doesn’t accept a ready-filled prompt from a link, so for Gemini the prompt is copied: just paste it.</p>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const P = [
+    { id: 'exam-kit', h: 'Past papers → study kit', why: 'Attach photos or PDFs of two old question papers (and your syllabus if you have it) in the same message, then send this.', t:
+"I am a [Grade 12] [subject] student in Nepal. I have attached two past exam question papers (Paper 1 and Paper 2)[ and my syllabus]. Act as an experienced examiner.\n1. List every question you can read, with its marks and topic. Don't invent any question; skip parts you can't read.\n2. Make a table: topic | times in Paper 1 | times in Paper 2 | total marks | verdict (very likely / likely / possible). Put topics asked in both papers first. If I attached the syllabus, add important units that were never asked.\n3. Write 8 practice questions in the same style for the very likely topics. Don't give the answers yet.\n4. My exam is on [date] and I can study [3] hours a day. Make a day-by-day timetable: important topics first, a mock paper every 5th day, the last 2 days for revision only.\n5. Make one sticky note for each important topic: 3 to 5 lines, at most 6 words each.\n6. Then quiz me with 10 multiple-choice questions, one at a time, and wait for my answer each time.\nTwo papers can't predict the exact exam, so treat this as a revision order." },
+    { id: 'tutor', h: 'Understand a hard topic', why: 'AI as your personal tutor.', t:
+"I am a [Grade 12] student struggling to understand [topic]. Explain it in simple language using examples from everyday life. First the basic idea, then its main features and one practical example. Finally, ask me three questions to check whether I understood. Help me understand it, not memorise it." },
+    { id: 'tutor-ne', h: 'सजिलो भाषामा बुझ्ने', why: 'Same prompt in Nepali.', ne: true, t:
+"म [कक्षा १२] मा अध्ययन गर्ने विद्यार्थी हुँ। मलाई [विषय] बुझ्न कठिन भइरहेको छ। यसलाई सरल नेपाली भाषामा, दैनिक जीवनसँग जोडिएका उदाहरणहरू दिएर बुझाइदेऊ। पहिले आधारभूत अवधारणा, त्यसपछि मुख्य विशेषता र एउटा व्यावहारिक उदाहरण देऊ। अन्त्यमा मैले बुझेँ कि बुझिनँ भनेर ३ वटा प्रश्न सोध।" },
+    { id: 'notes', h: 'Smart notes from your chapter', why: 'Paste your own chapter or class notes at the end, or attach a photo of the page.', t:
+"I am an [undergraduate Management] student. Turn the material below into exam notes: key definitions, important characteristics, short explanations, examples from Nepal and an exam-ready conclusion. Use simple language. Don't state anything as fact that isn't in my material.\n\nMaterial:\n[paste your chapter here]" },
+    { id: 'practice', h: 'Exam practice that marks your answer', why: 'Answer first, then let AI check it.', t:
+"I am a [Grade 12] student studying [subject]. Help me prepare for [chapter]. Give me five short-answer and three long-answer practice questions. Don't give the answers yet. After I answer each one, tell me what I got right, what I missed, where I made mistakes and how to improve. These are practice questions, not predictions of the real exam." },
+    { id: 'plan', h: 'Study timetable', why: 'Change the numbers to yours.', t:
+"I am a [Bachelor] student. My exams start in [15] days. I have [5] subjects with about [6] chapters each, and I can study [3] hours a day. My weak subjects are [subjects]. Make a realistic day-by-day plan with new topics, revision, practice questions, extra time for weak subjects and short breaks. If you need more information, ask me first." },
+    { id: 'english', h: 'Improve your English writing', why: 'Paste your paragraph at the end.', t:
+"I am a Nepali-medium student who wants to improve my English writing. For the paragraph below: explain its meaning in simple Nepali, explain the difficult words, explain the important grammar, then give me a similar writing exercise. When I make a mistake, correct it and tell me why. Don't rewrite my work for me.\n\nParagraph:\n[paste here]" },
+    { id: 'research', h: 'Research project ideas', why: 'For Bachelor students starting a small project.', t:
+"I am an undergraduate [Sociology] student. I want to do a small research project on [topic] in Nepal. Give me five possible titles, the main objective of each, three research questions and five survey questions for students. Keep it realistic for an undergraduate. Don't invent findings, statistics or references." }
+  ];
+  const FU = ['Explain it in simpler language.', 'Give me an example from Nepal.', 'Translate this into Nepali.', 'Ask me questions instead of giving me the answer.', 'Check my answer and show what I missed.', 'Which of these points should I verify in my textbook?', 'Make this shorter, for last-minute revision.'];
+  const AIS = [['ChatGPT', t => 'https://chatgpt.com/?q=' + encodeURIComponent(t)], ['Gemini', () => 'https://gemini.google.com/app'], ['Claude', t => 'https://claude.ai/new?q=' + encodeURIComponent(t)]];
+
+  function copy(text, ta) {
+    const fallback = () => { if (!ta) return false; ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e) { return false; } };
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, fallback);
+    return Promise.resolve(fallback());
+  }
+  function actions(ta, note) {
+    const box = document.createElement('div'); box.className = 'acts';
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'copy'; c.textContent = 'Copy';
+    c.onclick = () => copy(ta.value, ta).then(ok => { note.textContent = ok ? 'Copied. Paste it in your AI.' : 'Select the text and copy it.'; });
+    const lab = document.createElement('span'); lab.textContent = 'Open in';
+    box.append(c, lab);
+    AIS.forEach(([name, url]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.onclick = () => { copy(ta.value, ta); const a = document.createElement('a'); a.href = url(ta.value); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
+        note.textContent = name === 'Gemini' ? 'Prompt copied. Paste it in Gemini.' : 'Opened ' + name + '. Check the [brackets] before you send.'; };
+      box.append(b);
+    });
+    return box;
+  }
+  // prompt list
+  const list = $('list');
+  const head = document.createElement('h2'); head.id = 'prompts'; head.textContent = 'Study prompts';
+  P.forEach((p, i) => {
+    const s = document.createElement('section'); s.id = 'p-' + p.id;
+    const h = document.createElement('h2'); h.textContent = p.h;
+    const w = document.createElement('p'); w.className = 'why'; w.textContent = p.why;
+    const ta = document.createElement('textarea'); ta.value = p.t; if (p.ne) ta.className = 'ne'; ta.setAttribute('aria-label', p.h);
+    const note = document.createElement('div'); note.className = 'note';
+    s.append(h, w, ta, actions(ta, note), note);
+    if (i === 1) list.append(head);
+    list.append(s);
+  });
+  // builder
+  const built = $('built'), bNote = document.createElement('div'); bNote.className = 'note';
+  built.after(actions(built, bNote), bNote);
+  const v = id => $(id).value.trim() || $(id).placeholder;
+  const build = () => { built.value = 'Act as ' + v('bRole') + '. ' + v('bTask').replace(/^./, c => c.toUpperCase()) + '. I am ' + v('bCtx') + '. Give the answer as ' + v('bFmt') + ', in ' + v('bLvl') + '.'; };
+  ['bRole', 'bTask', 'bCtx', 'bFmt', 'bLvl'].forEach(id => $(id).addEventListener('input', build)); build();
+  // follow-ups
+  FU.forEach(f => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = f;
+    b.onclick = () => copy(f).then(ok => { $('fuNote').textContent = ok ? 'Copied: ' + f : f; }); li.append(b); $('fu').append(li); });
+}
+</script>
+</body>
+</html>
